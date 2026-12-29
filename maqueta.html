@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HERMES · Maqueta</title>
+<link rel="icon" href="data:,">
+<style>
+/* Verde = dentro o hecho. Ámbar = os toca a vosotros. Rojo = la marca, lo denegado y parar.
+   --q es el color del dueño de la auditoría: azul Adrià, rojo Alex, mitad y mitad si es de los dos. Siempre va con su nombre. */
+:root { color-scheme: dark; --bg: #0e0e0f; --caja: #151516; --caja2: #1c1c1e; --linea: #27272a; --linea2: #3a3a3e; --ink: #ececee; --cuerpo: #c8c8ce; --suave: #a5a5ab; --tenue: #85858c;
+  --rojo: #e03e3e; --rojot: #f0605c; --rojof: #2a1414; --verde: #6ccb8b; --verdef: #13241a; --ambar: #e3b35a; --ambarf: #1d1810; --azul: #7db4ff;
+  --q: linear-gradient(90deg, var(--azul) 50%, var(--rojo) 50%); --q1: var(--linea2);
+  --letra: Inter, "Segoe UI", system-ui, sans-serif; --mono: Hack, "JetBrains Mono", "Cascadia Mono", Consolas, monospace; }
+.de-adria { --q: var(--azul); --q1: var(--azul); }
+.de-alex { --q: var(--rojo); --q1: var(--rojo); }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+html { background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--cuerpo); font: 16px/1.55 var(--letra); overflow-x: clip; }
+.banda { padding-inline: max(16px, (100vw - 1240px) / 2, 3vw); }
+#maqueta a { color: inherit; text-decoration-color: currentColor; }
+#maqueta { padding-block: 7px; border-bottom: 1px solid var(--linea); color: var(--ambar); font: 13px/1.5 var(--mono); }
+h1, h2, h3, strong, .num { color: var(--ink); }
+h1, h2, h3 { margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(32px, 4.4vw, 52px); font-weight: 650; letter-spacing: -.03em; overflow-wrap: anywhere; }
+h2 { font: 600 16px/1.3 var(--mono); }
+h3 { font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+p { margin: 0; }
+a { color: var(--ink); text-decoration-color: var(--rojo); text-underline-offset: 4px; }
+code, pre { font: 14px/1.65 var(--mono); overflow-wrap: anywhere; }
+code { color: var(--ink); }
+code.suave, .suave code { color: var(--suave); }
+pre { margin: 10px 0 0; padding: 14px 16px; overflow-x: auto; border: 1px solid var(--linea); border-radius: 4px; background: #0b0b0c; color: var(--ink); }
+pre mark { background: var(--rojof); color: var(--rojot); }
+.suave { color: var(--suave); }
+.chico { font-size: 14px; }
+section { display: none; padding-block: 34px 80px; }
+section.ver { display: block; }
+
+/* Cabecera */
+.tope { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 4px 30px; min-height: 60px; border-bottom: 1px solid var(--linea); background: #000; font: 15px/1.5 var(--mono); }
+.tope a { text-decoration: none; }
+.logo { color: var(--ink); font-weight: 700; font-size: 17px; }
+.logo i { color: var(--rojo); font-style: normal; }
+nav { display: flex; flex: 1; gap: 0 24px; }
+nav a { position: relative; display: grid; align-items: center; min-height: 60px; color: var(--suave); }
+nav a:hover, nav a[aria-current] { color: var(--ink); }
+nav a[aria-current]::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--rojo); }
+#yo { gap: 9px; border-color: transparent; padding-inline: 8px; font: inherit; }
+.cara { display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; border: 1px solid; border-radius: 50%; font: 600 13px/1 var(--mono); font-style: normal; }
+.cara.a { background: #14202f; color: var(--azul); }
+.cara.x { background: var(--rojof); color: var(--rojot); }
+.cara + .cara { margin-left: -8px; }
+header { border-bottom: 1px solid var(--linea); }
+.ruta { color: var(--tenue); font: 14px/1.5 var(--mono); }
+.cabeza { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 16px 30px; padding-block: 28px 24px; }
+.cabeza h1 { margin-top: 6px; }
+.cabeza #bajada { margin-top: 10px; color: var(--suave); }
+#alcance { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.bloques { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-bottom: 24px; border: 1px solid var(--linea); border-radius: 12px; background: var(--caja); overflow: hidden; }
+.bloques a { position: relative; display: block; padding: 17px 22px 18px; color: var(--suave); text-decoration: none; }
+.bloques a + a { border-left: 1px solid var(--linea); }
+.bloques a:hover, .bloques a[aria-current] { background: var(--caja2); }
+.bloques a[aria-current]::after { content: ""; position: absolute; inset: auto 0 0; height: 2px; background: var(--q); }
+.bloques b { display: block; color: var(--ink); font-size: 21px; font-weight: 650; letter-spacing: -.03em; line-height: 1.3; }
+.bloques b small { margin-right: 8px; color: var(--tenue); font: 14px var(--mono); letter-spacing: 0; }
+.bloques i { display: inline-block; margin-top: 5px; color: var(--ambar); font: 600 14px/1.5 var(--mono); }
+
+/* Portada: fondo, luna que gira y personajes. */
+/* El alto sigue la proporción de la ilustración, 2000 × 900, para no cortar a los personajes */
+#portada { position: relative; display: flex; flex-direction: column; min-height: min(45vw, 900px); overflow: hidden; text-align: center; }
+#portada .capa { position: absolute; top: 0; left: 50%; width: min(100%, 2000px); height: 100%; transform: translateX(-50%); object-fit: cover; object-position: 50% 0; }
+#portada::after { content: ""; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(transparent, var(--bg) 88%); }
+.luna { position: relative; display: block; width: clamp(210px, 27vw, 540px); aspect-ratio: 1; margin: 34px auto 0; opacity: .78; }
+@media (prefers-reduced-motion: no-preference) { .luna { animation: gira 80s linear infinite; } @keyframes gira { to { transform: rotate(1turn); } } }
+.lema { position: relative; z-index: 1; margin-top: auto; padding-block: 26px 50px; }
+@media (min-width: 2001px) { #portada .capa { -webkit-mask: linear-gradient(90deg, transparent, #000 10% 90%, transparent); mask: linear-gradient(90deg, transparent, #000 10% 90%, transparent); } }
+.lema h1 { font-size: clamp(46px, 7vw, 84px); line-height: 1; }
+.lema p { margin: 12px 0 20px; font-size: 18px; }
+
+/* Piezas */
+button, .boton { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: 7px 16px; border: 1px solid var(--linea2); border-radius: 7px;
+  background: transparent; color: var(--ink); font: 500 15px/1.4 var(--letra); text-decoration: none; cursor: pointer; }
+button:hover, .boton:hover { background: var(--caja2); }
+.si, .si:hover { border-color: var(--ink); background: var(--ink); color: var(--bg); font-weight: 600; }
+.parar { border-color: var(--rojo); background: var(--rojof); color: var(--rojot); font: 600 15px/1.4 var(--mono); }
+.parar:hover { background: #3a1818; }
+button:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid var(--rojot); outline-offset: 2px; }
+.botones { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.pill { display: inline-block; padding: 2px 9px; border: 1px solid #2c4a37; border-radius: 3px; background: var(--verdef); color: var(--verde); font: 600 13px/1.5 var(--mono); }
+.pill.gris { border-color: var(--linea2); background: none; color: var(--suave); }
+.pill.ya { border-color: #5b4721; background: var(--ambarf); color: var(--ambar); }
+.pill.no { border-color: #6b2525; background: var(--rojof); color: var(--rojot); }
+.titulo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin-bottom: 18px; }
+.titulo::after { content: ""; order: 1; flex: 1 0 24px; height: 1px; background: var(--linea); }
+.titulo > :not(h2, div) { order: 2; }
+.titulo + .suave { margin: -8px 0 16px; max-width: 75ch; }
+.aparte { margin-top: 54px; }
+.dos { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 34px; align-items: start; }
+.par { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 44px; }
+.zona { padding: 22px; border: 1px solid var(--linea); border-radius: 12px; background: var(--caja); }
+.pide { padding: 22px; border: 1px solid #7a2a2a; border-radius: 12px; background: #1a1112; }
+.pide + .zona, .zona + .zona, .zona + .pide { margin-top: 16px; }
+.par > .zona + .zona { margin-top: 0; }
+.lista { margin: 0; padding: 0; list-style: none; }
+.lista > li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 20px; padding: 12px 0; border-top: 1px solid var(--linea); }
+.lista > li > :first-child { flex: 1 1 260px; }
+.pide .lista > li { border-color: #3d1f20; }
+.pide .lista > li:first-child, .zona .lista > li:first-child, .titulo + .lista > li:first-child { border: 0; }
+label { display: block; margin-top: 16px; color: var(--ink); font-weight: 600; }
+label:first-child { margin-top: 0; }
+label.marca { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; margin-top: 10px; color: var(--cuerpo); }
+label.marca input { flex: none; width: 19px; height: 19px; margin: 3px 0 0; accent-color: var(--ink); }
+input:not([type=checkbox], [type=radio], [type=range]), select, textarea { display: block; width: 100%; min-height: 44px; margin-top: 5px; padding: 9px 12px; border: 1px solid var(--linea2); border-radius: 4px;
+  background: var(--caja); color: var(--ink); font: 15px/1.5 var(--mono); }
+
+/* Mapa de subdominios */
+#mapa ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+#mapa li { display: flex; align-items: center; position: relative; }
+#mapa li li { padding: 5px 0 5px 34px; }
+#mapa li li::before { content: ""; position: absolute; left: 14px; top: 50%; width: 20px; border-top: 1px solid var(--linea2); }
+#mapa li li::after { content: ""; position: absolute; left: 14px; top: 0; bottom: 0; border-left: 1px solid var(--linea2); }
+#mapa li li:first-child::after { top: 50%; }
+#mapa li li:last-child::after { bottom: 50%; }
+#mapa li li:only-child::after { display: none; }
+#mapa li > button + ul { position: relative; padding-left: 0; }
+#mapa li > button + ul::before { content: ""; position: absolute; left: 0; top: 50%; width: 14px; border-top: 1px solid var(--linea2); }
+#mapa button { flex: none; display: block; width: 158px; min-height: 52px; padding: 7px 12px; text-align: left; line-height: 1.3; border-color: var(--linea); background: var(--caja); color: var(--suave); }
+#mapa button:hover { background: var(--caja2); }
+#mapa button b { display: block; color: var(--ink); font-family: var(--mono); overflow-wrap: anywhere; }
+#mapa button span { font-size: 13.5px; }
+#mapa button.nuevo { border-color: #3f7452; }
+#mapa button.nuevo b::after { content: " nuevo"; color: var(--verde); font-size: 13px; font-weight: 400; }
+#mapa button.fuera { border-style: dashed; border-color: var(--linea2); background: none; }
+#mapa button.fuera b { color: var(--suave); text-decoration: line-through; text-decoration-color: var(--rojo); }
+#mapa button[aria-pressed=true] { border-color: var(--ink); background: var(--caja2); }
+.niveles { display: grid; grid-template-columns: 158px repeat(3, 192px); margin-bottom: 8px; }
+.niveles span:not(:first-child) { padding-left: 34px; }
+.datos { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; margin: 14px 0 0; }
+.datos dt { color: var(--suave); }
+.datos dd { margin: 0; }
+
+/* Tablas */
+.tabla { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 11px 18px 11px 0; text-align: left; vertical-align: top; border-top: 1px solid var(--linea); }
+thead th { border: 0; padding-top: 0; color: var(--suave); font-size: 14px; font-weight: 500; }
+
+/* Priorizar */
+.hipo { display: grid; grid-template-columns: 96px minmax(0, 1fr) 250px 132px; gap: 10px 26px; align-items: center; padding: 20px 0; border-top: 1px solid var(--linea); }
+.num { font: 600 36px/1 var(--mono); letter-spacing: -.05em; }
+.num.baja { color: var(--tenue); }
+.hipo p { margin-top: 5px; }
+.escala { display: grid; grid-template-columns: 92px minmax(0, 1fr) 14px; gap: 0 10px; align-items: center; margin: 0; color: var(--suave); font-weight: 400; font-size: 14px; }
+.escala input { width: 100%; height: 26px; margin: 0; accent-color: var(--suave); }
+.escala span:last-child { color: var(--ink); }
+.hipo .botones { flex-direction: column; margin: 0; }
+
+/* Buscar fallos */
+.caza { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 34px; align-items: start; }
+.cazador { position: relative; overflow: hidden; display: block; width: 100%; padding: 14px 16px; text-align: left; border-color: var(--linea); background: var(--caja); }
+.cazador + .cazador { margin-top: 8px; }
+.cazador[aria-pressed=true] { border-color: var(--linea2); background: var(--caja2); }
+.cazador[aria-pressed=true]::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 2px; background: var(--ink); }
+.cazador b { display: block; margin-bottom: 9px; font-weight: 600; line-height: 1.35; }
+.paso { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 2px 12px; padding: 11px 0; border-top: 1px solid var(--linea); }
+.paso:first-child { border: 0; }
+.paso span:last-child { font-family: var(--mono); }
+.paso::before { content: ""; width: 14px; height: 14px; margin-top: 5px; border: 1px solid var(--linea2); border-radius: 3px; }
+.paso.hecho::before { background: var(--verde); border-color: var(--verde); }
+.paso.ya::before { background: var(--ambar); border-color: var(--ambar); }
+.paso.no::before { background: var(--rojo); border-color: var(--rojo); }
+.paso.ya span:last-child { color: var(--ambar); }
+.paso.no span:last-child { color: var(--rojot); }
+
+/* Auditorías, programas y barras */
+.busca { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; border-bottom: 1px solid var(--linea2); }
+.busca:focus-within { border-color: var(--ink); }
+.busca input#filtro { flex: 1; margin: 0; padding-inline: 0; border: 0; background: none; font-family: var(--letra); font-size: 16px; outline: 0; }
+kbd { padding: 1px 8px; border: 1px solid var(--linea2); border-radius: 4px; color: var(--tenue); font: 13px/1.5 var(--mono); }
+#lista-auditorias { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ficha { position: relative; padding: 22px; border: 1px solid var(--linea); border-radius: 12px; background: var(--caja); overflow: hidden; }
+.ficha::before { content: ""; position: absolute; inset: 0 0 auto; height: 2px; background: var(--q); }
+.ficha:hover { border-color: var(--q1); background: var(--caja2); }
+.ficha h3 { font-size: 23px; font-weight: 650; letter-spacing: -.03em; }
+.ficha h3 a { text-decoration: none; }
+.ficha h3 a::after { content: ""; position: absolute; inset: 0; }
+.dueno { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--linea); font-size: 14px; }
+.dueno > :last-child { margin-left: auto; }
+.tramos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 18px; font-size: 14px; }
+.tramos > span { position: relative; padding-top: 11px; color: var(--suave); }
+.tramos > span::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; border-radius: 3px; background: var(--linea2); }
+.tramos .hecho::before, .tramos .ya::before { background: var(--q); }
+.tramos .ya { color: var(--ambar); }
+.tramos .no { color: var(--rojot); }
+.barra { height: 5px; border-radius: 9px; background: var(--linea); overflow: hidden; }
+.barra i { display: block; height: 100%; background: var(--ink); }
+.puntos { display: grid; grid-template-columns: 128px minmax(40px, 1fr) 26px; gap: 5px 12px; align-items: center; margin-top: 14px; font-size: 14px; }
+
+@media (max-width: 1130px) {
+  .dos { grid-template-columns: minmax(0, 1fr); }
+  .niveles { display: none; }
+  #mapa li { display: block; }
+  #mapa li li { padding: 6px 0 0 22px; }
+  #mapa button { width: 100%; min-height: 48px; }
+  #mapa li li::before { left: 6px; top: 30px; width: 16px; }
+  #mapa li li::after, #mapa li li:first-child::after { left: 6px; top: 0; bottom: 0; display: block; }
+  #mapa li li:last-child::after { bottom: auto; height: 31px; }
+  #mapa li > button + ul::before { display: none; }
+  .hipo { grid-template-columns: 74px minmax(0, 1fr); }
+  .hipo > :nth-child(n+3) { grid-column: 2; }
+  .hipo .botones { flex-direction: row; }
+}
+@media (max-width: 860px) {
+  .tope { position: static; flex-wrap: wrap; justify-content: space-between; }
+  nav { order: 3; flex-basis: 100%; gap: 0 18px; font-size: 14px; }
+  nav a { min-height: 44px; }
+  #portada .capa { height: 45vw; }
+  .luna { width: 40vw; margin-top: 4vw; }
+  .lema { padding-block: 30px 34px; }
+  #lista-auditorias { grid-template-columns: minmax(0, 1fr); }
+  .par, .caza { grid-template-columns: minmax(0, 1fr); }
+  .bloques a { padding: 11px 10px 12px; }
+  .bloques b { font-size: 17px; }
+  .bloques b small { display: block; margin: 0; }
+  .bloques span, .bloques br { display: none; }
+  .bloques i { font-size: 13px; }
+  .hipo { grid-template-columns: 58px minmax(0, 1fr); align-items: start; }
+  .num { font-size: 26px; }
+  .paso { grid-template-columns: 26px minmax(0, 1fr); }
+  .paso span:last-child { grid-column: 2; }
+}
+</style>
+</head>
+<body>
+<div id="maqueta" class="banda"><a href="index.html">Volver a la web</a> · Maqueta con datos inventados: los botones no envían nada. Pulsa Adrià o Alex, arriba a la derecha, para cambiar de persona.</div>
+<div class="tope banda">
+  <span class="logo"><i>&gt;_</i> HERMES</span>
+  <nav aria-label="Principal"><a href="#auditorias">Auditorías</a><a href="#nueva">Nueva</a><a href="#programas">Programas</a><a href="#ajustes">Ajustes</a></nav>
+  <button id="yo"></button>
+</div>
+<div id="portada">
+  <svg class="capa" viewBox="0 0 2000 900" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <defs><radialGradient id="halo" gradientUnits="userSpaceOnUse" cx="1000" cy="300" r="820"><stop offset="0" stop-color="#e03e3e" stop-opacity=".55"/><stop offset=".45" stop-color="#8a191b" stop-opacity=".28"/><stop offset="1" stop-color="#0e0e0f" stop-opacity="0"/></radialGradient></defs>
+    <rect width="2000" height="900" fill="url(#halo)"/>
+    <path fill="#1b0c0d" d="M0 470L130 390 210 440 340 330 450 420 560 380 690 500 820 560 1000 590 1180 560 1300 500 1430 390 1540 430 1660 320 1790 440 1870 400 2000 480V900H0Z"/>
+    <path fill="#120a0b" d="M0 590L160 510 300 580 430 500 600 620 800 680 1000 700 1200 680 1400 620 1570 510 1700 590 1840 500 2000 600V900H0Z"/>
+  </svg>
+  <svg class="luna" viewBox="-170 -170 340 340" aria-hidden="true">
+    <defs><radialGradient id="disco" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="166"><stop offset="0" stop-color="#ff6d5c"/><stop offset=".62" stop-color="#d23232"/><stop offset="1" stop-color="#8a191b"/></radialGradient>
+    <path id="tomoe" d="M0-10A10 10 0 1 0 10 0C10-13 1-23-15-25-6-20-1-15 0-10Z"/></defs>
+    <circle r="166" fill="url(#disco)"/><g fill="none" stroke="#1a0708" stroke-width="3"><circle r="56"/><circle r="92"/><circle r="128"/></g><g fill="#1a0708"><circle r="15"/><use href="#tomoe" transform="rotate(0) translate(0 -56) scale(0.8)"/><use href="#tomoe" transform="rotate(120) translate(0 -56) scale(0.8)"/><use href="#tomoe" transform="rotate(240) translate(0 -56) scale(0.8)"/><use href="#tomoe" transform="rotate(40) translate(0 -92) scale(1)"/><use href="#tomoe" transform="rotate(160) translate(0 -92) scale(1)"/><use href="#tomoe" transform="rotate(280) translate(0 -92) scale(1)"/><use href="#tomoe" transform="rotate(80) translate(0 -128) scale(1)"/><use href="#tomoe" transform="rotate(200) translate(0 -128) scale(1)"/><use href="#tomoe" transform="rotate(320) translate(0 -128) scale(1)"/></g>
+  </svg>
+  <div class="lema banda"><h1>HERMES</h1><p id="lema"></p><a class="boton si" href="#pendiente" id="verlo">Ver lo pendiente</a></div>
+</div>
+<header id="cabecera">
+  <div class="banda">
+    <div class="cabeza"><div><p class="ruta" id="ruta"></p><h1 id="titular"></h1><p id="bajada"></p><div id="alcance"><span class="pill">dentro tienda.example</span><span class="pill">dentro *.tienda.example</span><span class="pill no">fuera pagos.tienda.example</span><span class="pill no">fuera ayuda.tienda.example</span><span class="suave chico">Lo confirmó Alex</span></div></div><button class="parar" id="parar">Parar todo</button></div>
+    <div class="bloques" id="bloques">
+      <a href="#recon"><b><small>01</small>Recon</b><span id="b-recon"></span></a>
+      <a href="#priorizar"><b><small>02</small>Priorizar</b><span id="b-priorizar"></span></a>
+      <a href="#buscar"><b><small>03</small>Buscar fallos</b><span>Una hipótesis por cazador</span><br><i id="b-buscar"></i></a>
+    </div>
+  </div>
+</header>
+<main class="banda">
+
+<section id="p-auditorias">
+  <div class="pide" id="pendientes">
+    <h2>Os toca a vosotros</h2>
+    <ul class="lista" style="margin-top:8px">
+      <li id="toca-prueba"><div><strong>Tienda de prueba</strong><p>Un cazador pide permiso para una prueba de 12 peticiones como máximo</p></div><a class="boton si" href="#buscar">Ver la prueba</a></li>
+      <li id="toca-visto"><div><strong>Tienda de prueba</strong><p>Un fallo ya validado espera vuestro visto bueno</p></div><a class="boton si" href="#hallazgo">Ver el hallazgo</a></li>
+      <li><div><strong>Programa Inventado Dos</strong><p>Su política cambió ayer. Está parada hasta que se confirme el alcance</p></div><a class="boton" href="#programas">Ver el cambio</a></li>
+    </ul>
+  </div>
+  <div class="titulo aparte"><h2>Auditorías</h2><a class="boton" href="#nueva">Nueva auditoría</a></div>
+  <div class="busca"><input id="filtro" type="search" placeholder="Buscar por nombre o dominio" aria-label="Buscar auditorías"><kbd>/</kbd></div>
+  <div id="lista-auditorias"></div>
+</section>
+
+<section id="p-nueva">
+  <div class="par">
+    <div>
+      <div class="titulo"><h2>Autorización y alcance</h2></div>
+      <label>Nombre <input value="Tienda de prueba"></label>
+      <label>Quién autoriza y con qué documento <input value="Persona Inventada, autorizacion-inventada.pdf"></label>
+      <label>Válida hasta <input type="date" value="2027-01-31"></label>
+      <label>Incluido, uno por línea <textarea rows="2">tienda.example
+*.tienda.example</textarea></label>
+      <label>Excluido <textarea rows="1">pagos.tienda.example</textarea></label>
+      <label>¿Permiten el escaneo automático? <select><option>Sí</option><option>No</option><option>No lo dicen (se trata como no)</option></select></label>
+      <label>Peticiones por segundo, como máximo <input type="number" value="5" min="1"></label>
+      <label class="marca" style="margin-top:20px"><input type="checkbox" checked> <span><strong>Compartir con el otro.</strong> Los dos podréis confirmar el alcance, aprobar pruebas y parar.</span></label>
+    </div>
+    <div>
+      <div class="titulo"><h2>Así lo entiende HERMES</h2></div>
+      <ul class="lista">
+        <li><code>tienda.example</code><span class="pill">Dentro</span></li>
+        <li><code>*.tienda.example</code><span class="pill">Dentro</span></li>
+        <li><code>pagos.tienda.example</code><span class="pill no">Fuera, está excluido</span></li>
+        <li><span>Todo lo demás, también si una página redirige allí</span><span class="pill no">Fuera</span></li>
+      </ul>
+      <div class="pide" style="margin-top:20px">
+        <h3>Dos dudas antes de empezar</h3>
+        <label class="marca"><input type="checkbox" class="duda"> <span>El comodín cubre todos los niveles, también <code>a.b.tienda.example</code></span></label>
+        <label class="marca"><input type="checkbox" class="duda"> <span><code>ayuda.tienda.example</code> es de un proveedor externo: dejarlo fuera</span></label>
+      </div>
+      <div class="zona">
+        <p><strong>Lo hará solo:</strong> consultar fuentes públicas y visitar el sitio con pocas peticiones, como una persona.</p>
+        <p style="margin-top:8px"><strong>Os lo preguntará:</strong> escanear y cualquier prueba para confirmar un fallo.</p>
+        <label class="marca"><input type="checkbox" class="duda"> <span>He leído el alcance y tengo autorización</span></label>
+        <div class="botones"><button class="si" id="empezar" disabled>Confirmar y empezar el recon</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="p-recon">
+  <div class="dos">
+    <div>
+      <div class="titulo"><h2>Mapa de subdominios</h2><span class="suave" id="cuenta"></span></div>
+      <div class="niveles suave chico"><span>Dominio</span><span>Tercer nivel</span><span>Cuarto nivel</span><span>Quinto nivel</span></div>
+      <div id="mapa"></div>
+      <p class="suave chico" style="margin-top:14px">HERMES vuelve a buscar dentro de cada subdominio hasta que no sale nada nuevo. Verde: nuevo desde el último recon. Tachado: fuera del alcance, no se toca.</p>
+    </div>
+    <aside class="zona" id="ficha" aria-live="polite"></aside>
+  </div>
+
+  <div class="titulo aparte"><h2>Lo que dice su JavaScript</h2><span class="suave">6 archivos, 1 con código original recuperado</span></div>
+  <div class="tabla"><table>
+    <thead><tr><th>Qué</th><th>Encontrado</th><th>Por qué interesa</th></tr></thead>
+    <tbody id="js"></tbody></table></div>
+
+  <div class="par aparte">
+    <div>
+      <div class="titulo"><h2>Google Dorking</h2></div>
+      <p class="suave">HERMES prepara las búsquedas y vosotros las abrís. No consulta Google solo, porque sus normas no lo permiten.</p>
+      <ul class="lista" id="dorks" style="margin-top:14px"></ul>
+    </div>
+    <div>
+      <div class="titulo"><h2>De dónde sale</h2></div>
+      <ul class="lista">
+        <li><span>Certificados públicos y fuentes pasivas</span><strong>11 nombres</strong></li>
+        <li><span>Direcciones antiguas en Wayback</span><strong>312 direcciones</strong></li>
+        <li><span>Descripción de la API en <code>docs.api</code></span><strong>24 rutas</strong></li>
+        <li><span>Visita ligera a cada equipo</span><strong>8 responden</strong></li>
+        <li><span>Probar nombres y rutas al azar</span><button>Pedir permiso</button></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="p-priorizar">
+  <div class="titulo"><h2>Qué merece la pena mirar primero</h2><span class="suave">Impacto × probabilidad ÷ esfuerzo</span></div>
+  <p class="suave">El Analista propone los números y explica la pista. Si los cambiáis, la lista se reordena.</p>
+  <div id="hipotesis"></div>
+  <div class="par aparte">
+    <div>
+      <div class="titulo"><h2>Los equipos que más interesan</h2></div>
+      <ul class="lista">
+        <li><div><code>admin.beta.tienda.example</code><p class="suave">Panel interno en una versión de pruebas que se ve desde fuera</p></div></li>
+        <li><div><code>api.tienda.example</code><p class="suave">Aquí están los pedidos, con números seguidos</p></div></li>
+        <li><div><code>v1.api.tienda.example</code><p class="suave">API antigua que sigue respondiendo y tiene 3 rutas que la nueva ya no usa</p></div></li>
+      </ul>
+    </div>
+    <div>
+      <div class="titulo"><h2>Descartado</h2></div>
+      <ul class="lista" id="descartadas"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="p-buscar">
+  <div class="caza">
+    <div id="cazadores"></div>
+    <div id="detalle" aria-live="polite"></div>
+  </div>
+  <div class="titulo aparte"><h2>Registro</h2></div>
+  <div class="tabla"><table><tbody id="registro"></tbody></table></div>
+</section>
+
+<section id="p-hallazgo">
+  <div class="titulo"><h2>El buscador pinta el texto sin limpiarlo</h2><span class="pill ya" id="estado">Probable, falta vuestro visto bueno</span></div>
+  <div class="dos">
+    <div>
+      <p>Quien abra un enlace preparado vería contenido puesto por otra persona dentro de la tienda. Está en <code>www.tienda.example/buscar</code> y viene de la hipótesis H-04.</p>
+      <h3 style="margin-top:28px">La regla que se incumple</h3>
+      <ul class="lista" style="margin-top:8px">
+        <li><span>Entra por</span><code>el parámetro q de la dirección</code></li>
+        <li><span>Acaba en</span><code>innerHTML, app.js línea 1842</code></li>
+        <li><span>Falta</span><span>Limpiar el texto antes de pintarlo</span></li>
+      </ul>
+      <h3 style="margin-top:28px">La prueba</h3>
+      <p class="suave">Una marca inofensiva en negrita. Si la página la pinta en negrita, está interpretando el texto como código.</p>
+<pre>GET /buscar?q=canario-7f3&lt;b&gt;negrita&lt;/b&gt;
+Host: www.tienda.example
+
+Resultado en la página:
+&lt;h2&gt;Buscando canario-7f3<mark>&lt;b&gt;negrita&lt;/b&gt;</mark>&lt;/h2&gt;</pre>
+      <p class="suave chico" style="margin-top:8px">Guardada con su huella SHA-256. Las cookies están tapadas.</p>
+    </div>
+    <div>
+      <div class="zona"><h3>Validador ciego</h3>
+        <p style="margin-top:8px">Lo ha repetido desde cero sin ver cómo se encontró: <strong>3 de 3 veces</strong>. No ha conseguido desmontarlo.</p>
+        <p class="suave" style="margin-top:8px">El programa no excluye este tipo de fallo.</p></div>
+      <div class="zona"><h3>Gravedad propuesta</h3><p class="num" style="margin-top:8px">6,1</p><p>Media. La víctima tiene que abrir el enlace.</p><p style="margin-top:6px"><code>CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:L/I:L/A:N</code></p></div>
+      <div class="pide" id="visto"><h3>¿Lo dais por confirmado?</h3><p style="margin-top:6px">Basta con uno de los dos.</p><div class="botones"><button class="si" id="confirmar">Confirmar</button><button id="falso">Es falso positivo</button></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="p-programas">
+  <div class="pide"><ul class="lista"><li><div><h3>Programa Inventado Dos ha cambiado</h3><p>Ayer quitó <code>beta.inventado-dos.example</code> y prohibió el escaneo automático</p></div><button>Comparar políticas</button></li></ul></div>
+  <div class="titulo aparte"><h2>Mejor puntuados</h2><button>Cambiar los pesos</button></div>
+  <div class="par" id="lista-programas"></div>
+  <p class="suave" style="margin-top:30px">«Preparar auditoría» rellena el alcance y espera a que uno de los dos lo confirme. Apuntarse al programa lo hacéis vosotros en su web.</p>
+</section>
+
+<section id="p-ajustes">
+  <div class="titulo"><h2>Qué modelo usa cada papel</h2></div>
+  <div class="tabla"><table>
+    <thead><tr><th>Papel</th><th>Bloque</th><th>Qué hace</th><th>Modelo</th><th>Gasto</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Planificador</strong></td><td>Recon</td><td>Elige por dónde seguir</td><td>Claude</td><td>8 %</td></tr>
+      <tr><td><strong>Analista</strong></td><td>Recon y Priorizar</td><td>Lee el JavaScript, relaciona pistas y propone hipótesis</td><td>Claude</td><td>31 %</td></tr>
+      <tr><td><strong>Cazador</strong></td><td>Buscar fallos</td><td>Comprueba una sola hipótesis con su lista de pasos</td><td>Claude</td><td>14 %</td></tr>
+      <tr><td><strong>Validador ciego</strong></td><td>Buscar fallos</td><td>Lo repite desde cero e intenta desmontarlo</td><td>Claude, otro modelo</td><td>6 %</td></tr>
+      <tr><td><strong>Redactor</strong></td><td>Informe</td><td>Escribe a partir de hallazgos cerrados</td><td>DeepSeek, solo en laboratorios</td><td>2 %</td></tr>
+    </tbody></table></div>
+  <div class="par aparte">
+    <div><div class="titulo"><h2>Herramientas</h2></div><ul class="lista">
+      <li><span>subfinder, dnsx y gau</span><span class="pill">Van solas</span></li>
+      <li><span>Lector de JavaScript propio</span><span class="pill">Va solo</span></li>
+      <li><span>naabu, katana y ffuf</span><span class="pill ya">Piden permiso</span></li>
+      <li><span>nuclei, con 40 plantillas admitidas</span><span class="pill ya">Pide permiso</span></li></ul></div>
+    <div><div class="titulo"><h2>Personas</h2></div><ul class="lista">
+      <li><div><strong><span class="cara a">A</span> Adrià</strong><p class="suave">Conectado ahora</p></div><span class="pill">Mismos permisos</span></li>
+      <li><div><strong><span class="cara x">X</span> Alex</strong><p class="suave">Hace 2 horas</p></div><span class="pill">Mismos permisos</span></li>
+      <li><div><strong>Servidores MCP</strong><p class="suave">Ninguno de terceros</p></div><button>Añadir con ficha</button></li></ul></div>
+  </div>
+</section>
+</main>
+<script>
+{
+const $ = id => document.getElementById(id), todos = (q, en = document) => [...en.querySelectorAll(q)];
+let yo = 'Adrià', parada = false;
+
+/* Datos inventados */
+const equipos = [
+  { n: 'tienda.example', de: '', e: 'dentro', c: 'Portada', t: 'Redirige a www', v: 'El alcance', p: 'Punto de partida.' },
+  { n: 'www', de: 'tienda.example', e: 'dentro', c: 'La tienda', t: 'Marco web inventado, 6 archivos JavaScript', v: 'Certificados', p: 'El buscador escribe en la página lo que llega por la dirección.' },
+  { n: 'api', de: 'tienda.example', e: 'dentro', c: 'API actual', t: 'ServidorInventado 1.2.3', v: 'Certificados y JavaScript', p: 'Los pedidos llevan números seguidos.' },
+  { n: 'beta', de: 'tienda.example', e: 'dentro', c: 'Pruebas', t: 'Mismo marco que www, más nuevo', v: 'Wayback', p: 'Suele tener menos controles que la web normal.' },
+  { n: 'promo', de: 'tienda.example', e: 'dentro', c: 'No responde', t: 'Alias a un servicio que ya no existe', v: 'Certificados', p: 'Si el servicio está libre, otra persona podría quedárselo. Solo se avisa: no se registra nada.' },
+  { n: 'ayuda', de: 'tienda.example', e: 'fuera', c: 'Proveedor externo', t: 'Sin mirar', v: 'Certificados', p: 'No es del dueño. Fuera hasta que alguien lo confirme.' },
+  { n: 'pagos', de: 'tienda.example', e: 'fuera', c: 'Excluido', t: 'Sin mirar', v: 'Certificados', p: 'Lo excluye la autorización. No se toca ni se busca dentro.' },
+  { n: 'v1', de: 'api', e: 'dentro', c: 'API antigua', t: 'ServidorInventado 1.0.9', v: 'Wayback', p: 'Sigue respondiendo y tiene 3 rutas que la nueva ya no usa.', nuevo: 1 },
+  { n: 'docs', de: 'api', e: 'dentro', c: 'Documentación', t: 'Página estática', v: 'JavaScript', p: 'Describe 24 rutas de la API.' },
+  { n: 'admin', de: 'beta', e: 'dentro', c: 'Panel interno', t: 'Pide usuario', v: 'Segunda búsqueda, dentro de beta', p: 'Un panel de empleados que se ve desde fuera.', nuevo: 1 },
+  { n: 'img', de: 'beta', e: 'dentro', c: 'Imágenes', t: 'Almacén de archivos', v: 'Certificados', p: 'Poco interés: solo imágenes públicas.' },
+  { n: 'legado', de: 'v1', e: 'dentro', c: 'No responde', t: 'Sin datos', v: 'Tercera búsqueda, dentro de v1.api', p: 'Aparece en copias de 2023. Hoy no contesta.', nuevo: 1 },
+];
+const js = [
+  ['Rutas de la API', '<code>GET /v2/pedidos/{id}</code> y 40 más', 'El número de pedido sale de la dirección, no de la sesión'],
+  ['Parámetros', '<code>?rol=</code>, <code>?descuento=</code>, <code>?q=</code>', 'El rol y el descuento los decide el navegador'],
+  ['Funciones ocultas', 'Modo <code>empleado</code> y exportar clientes', 'Están en el código aunque no salgan en el menú'],
+  ['Código original', '<code>app.js.map</code>, con 214 archivos', 'Se lee con nombres y comentarios'],
+  ['Claves', 'Servicio de mapas <code>inve…tada</code>', 'Tapada. HERMES no la usa ni la prueba'],
+  ['Cambios desde 2025', '3 rutas que ya no aparecen', 'Siguen respondiendo en <code>v1.api</code>'],
+];
+const dorks = [
+  ['site:tienda.example -site:www.tienda.example', 'Subdominios que Google conoce'],
+  ['site:tienda.example filetype:pdf', 'Documentos publicados'],
+  ['site:tienda.example intitle:"index of"', 'Carpetas abiertas'],
+  ['site:tienda.example inurl:login', 'Puertas de entrada'],
+];
+let hipotesis = [
+  { id: 'H-02', t: 'El panel de empleados se puede usar desde fuera', d: 'admin.beta.tienda.example', s: 'El JavaScript menciona un modo empleado y el panel responde', i: 4, p: 4, f: 1, e: 'En busca' },
+  { id: 'H-04', t: 'El buscador pinta el texto sin limpiarlo', d: 'www.tienda.example/buscar', s: 'Lo que llega en q acaba en innerHTML', i: 3, p: 4, f: 1, e: 'En busca' },
+  { id: 'H-06', t: 'Otra persona podría quedarse con promo', d: 'promo.tienda.example', s: 'El alias apunta a un servicio dado de baja', i: 3, p: 3, f: 1 },
+  { id: 'H-01', t: 'Se pueden ver pedidos de otra persona', d: 'api.tienda.example/v2/pedidos/{id}', s: 'Los números son seguidos y salen de la dirección', i: 5, p: 3, f: 2, e: 'En busca' },
+  { id: 'H-03', t: 'El descuento se decide en el navegador', d: 'www.tienda.example/carrito', s: 'El JavaScript envía el precio ya rebajado', i: 4, p: 3, f: 2 },
+  { id: 'H-05', t: 'El servidor de la API tiene un fallo conocido', d: 'api.tienda.example', s: 'CVE inventada. La versión coincide, pero eso no demuestra nada. No consta que se esté explotando', i: 4, p: 1, f: 2 },
+];
+const descartadas = [
+  { t: 'Falta una cabecera en las imágenes', m: 'El programa no lo acepta y no tiene efecto' },
+  { t: 'Clave del servicio de mapas', m: 'Es pública por diseño' },
+];
+const cazadores = [
+  { id: 'H-01', t: 'Se pueden ver pedidos de otra persona', e: 'Espera permiso', c: 'ya', pasos: [
+    ['hecho', 'El equipo está dentro del alcance', 'alcance.json'],
+    ['hecho', 'Regla: el número entra por la dirección y nadie comprueba de quién es el pedido', 'regla.md'],
+    ['hecho', 'Petición normal con la cuenta de prueba A', '01-normal.resp'],
+    ['ya', 'Pedir con la cuenta A un pedido de la cuenta B', 'Espera permiso'],
+    ['', 'Comparar lo esperado con lo que ha salido', 'Pendiente'],
+    ['', 'Guardar la prueba mínima o cerrar como negativo', 'Pendiente']] },
+  { id: 'H-04', t: 'El buscador pinta el texto sin limpiarlo', e: 'Validado 3 de 3', c: 'ya', fin: 'hallazgo', pasos: [
+    ['hecho', 'El equipo está dentro del alcance', 'alcance.json'],
+    ['hecho', 'Regla: q entra por la dirección, acaba en innerHTML y nadie lo limpia', 'regla.md'],
+    ['hecho', 'Petición normal con una palabra cualquiera', '01-normal.resp'],
+    ['hecho', 'Marca inofensiva en negrita. Aprobada por Alex', '02-canario.resp'],
+    ['hecho', 'La página la pinta en negrita: hay fallo', 'comparacion.md'],
+    ['hecho', 'El Validador ciego lo repite desde cero', '3 de 3']] },
+  { id: 'H-02', t: 'El panel de empleados se puede usar desde fuera', e: 'Negativo', c: 'gris', pasos: [
+    ['hecho', 'El equipo está dentro del alcance', 'alcance.json'],
+    ['hecho', 'Regla: el panel debería pedir una cuenta de empleado', 'regla.md'],
+    ['hecho', 'Petición normal sin cuenta: pide usuario', '01-normal.resp'],
+    ['hecho', 'Las 5 rutas del modo empleado también lo piden. Aprobada por Adrià', '02-rutas.resp'],
+    ['no', 'Seguir necesitaría una cuenta de empleado, y no la hay', 'Bloqueado'],
+    ['hecho', 'Cerrado como negativo, para no repetirlo', 'negativo.md']] },
+];
+const registro = [
+  ['10:42', 'Cazador H-01', 'Pide permiso para una prueba con cuentas propias, 12 peticiones como máximo', 'ya', 'Espera'],
+  ['10:40', 'Validador ciego', 'Repite H-04 desde cero, 3 de 3', '', 'Hecho'],
+  ['10:39', 'Guardia', 'Una redirección llevaba a pagos.tienda.example, que está excluido', 'no', 'Denegada'],
+  ['10:31', 'Alex', 'Aprueba la prueba de H-04', '', 'Permitida'],
+  ['10:05', 'Alex', 'Confirma el alcance', '', 'Hecho'],
+];
+const auditorias = [
+  { n: 'Tienda de prueba', d: 'tienda.example', h: '#recon', f: [['hecho', '10 equipos'], ['hecho', '6 hipótesis'], ['ya', '<span id="espera"></span>']], q: 'dos', t: 'De los dos', x: 'Hasta el 31 de enero' },
+  { n: 'Laboratorio local', d: 'laboratorio.test', f: [['hecho', '3 equipos'], ['hecho', '9 hipótesis'], ['hecho', '2 confirmados']], q: 'alex', t: 'De Alex. Adrià puede mirar', x: 'Propio, sin límite' },
+  { n: 'Programa Inventado Dos', d: '*.inventado-dos.example', f: [['no', 'Parada'], ['', 'Sin empezar'], ['', 'Sin empezar']], q: 'dos', t: 'De los dos', x: 'Según el programa' },
+  { n: 'Blog de prueba', d: 'blog.example', f: [['hecho', '1 equipo'], ['hecho', '2 hipótesis'], ['hecho', '1 confirmado']], q: 'adria', t: 'Solo de Adrià', x: 'Se borra en 60 días', solo: 'Adrià' },
+];
+const programas = [
+  ['Programa Inventado Uno', 'Hasta 3.000 €', 82, [90, 85, 80, 70], 'Alcance ampliado hace 4 días y cuentas de prueba para todos.'],
+  ['Programa Inventado Tres', 'Sin recompensa', 71, [60, 95, 90, 40], 'No paga, pero es una API como las que ya habéis practicado.'],
+];
+
+/* Auditorías, programas y tablas fijas */
+const cara = { adria: '<i class="cara a">A</i>', alex: '<i class="cara x">X</i>' }; cara.dos = cara.adria + cara.alex;
+const pintarAuditorias = () => {
+  const t = $('filtro').value.trim().toLowerCase(), lista = auditorias.filter(a => (!a.solo || a.solo === yo) && (a.n + ' ' + a.d).toLowerCase().includes(t));
+  $('lista-auditorias').innerHTML = lista.map(a => `<article class="ficha de-${a.q}"><h3>${a.h ? `<a href="${a.h}">${a.n}</a>` : a.n}</h3><code class="suave">${a.d}</code>
+    <div class="tramos">${a.f.map(([e, x], k) => `<span class="${e}">${['Recon', 'Priorizar', 'Buscar fallos'][k]}<br>${x}</span>`).join('')}</div>
+    <div class="dueno"><span>${cara[a.q]}</span><span>${a.t}</span><span class="suave">${a.x}</span></div></article>`).join('') || '<p class="suave">Ninguna auditoría coincide.</p>';
+};
+$('lista-programas').innerHTML = programas.map(([n, r, p, v, m]) => `<div class="zona"><div class="titulo" style="margin:0"><div><h3>${n}</h3><p class="suave">Plataforma inventada · ${r}</p></div><span class="num">${p}</span></div>
+  <div class="puntos">${['Superficie', 'Lo que conocéis', 'Reglas claras', 'Actividad'].map((x, k) => `<span>${x}</span><div class="barra"><i style="width:${v[k]}%"></i></div><span>${v[k]}</span>`).join('')}</div>
+  <p style="margin-top:14px">${m}</p><div class="botones"><button class="si">Preparar auditoría</button><button>Ver reglas</button></div></div>`).join('');
+$('js').innerHTML = js.map(f => `<tr><td><strong>${f[0]}</strong></td><td>${f[1]}</td><td class="suave">${f[2]}</td></tr>`).join('');
+$('dorks').innerHTML = dorks.map(([q, t]) => `<li><div><code>${q}</code><p class="suave chico">${t}</p></div><button>Abrir</button></li>`).join('');
+for (const b of todos('#dorks button')) b.onclick = () => { b.textContent = 'Abierta'; };
+
+/* Mapa */
+const hijos = de => equipos.filter(x => x.de === de);
+const completo = x => x.de ? x.n + '.' + completo(equipos.find(y => y.n === x.de)) : x.n;
+const rama = de => `<ul>${hijos(de).map(x => `<li><button class="${x.e}${x.nuevo ? ' nuevo' : ''}" data-n="${x.n}"><b>${x.n}</b><span>${x.c}</span></button>${hijos(x.n).length ? rama(x.n) : ''}</li>`).join('')}</ul>`;
+$('mapa').innerHTML = rama('');
+const dentro = equipos.filter(x => x.e === 'dentro').length, nuevos = equipos.filter(x => x.nuevo).length;
+$('cuenta').textContent = `${dentro} dentro, ${equipos.length - dentro} fuera, ${nuevos} nuevos`;
+$('b-recon').textContent = `${dentro} equipos, ${nuevos} nuevos`;
+const elegir = n => {
+  const x = equipos.find(y => y.n === n);
+  for (const b of todos('#mapa button')) b.setAttribute('aria-pressed', b.dataset.n === n);
+  $('ficha').innerHTML = `<h3 style="overflow-wrap:anywhere">${completo(x)}</h3><p style="margin-top:10px"><span class="pill${x.e === 'fuera' ? ' no' : ''}">${x.e === 'fuera' ? 'Fuera del alcance' : 'Dentro del alcance'}</span>${x.nuevo ? ' <span class="pill">Nuevo</span>' : ''}</p>
+    <p style="margin-top:14px"><strong>${x.p}</strong></p><dl class="datos"><dt>Qué es</dt><dd>${x.c}</dd><dt>Tecnología</dt><dd>${x.t}</dd><dt>Visto en</dt><dd>${x.v}</dd></dl>
+    ${x.e === 'dentro' ? '<div class="botones"><a class="boton" href="#priorizar">Ver hipótesis</a></div>' : ''}`;
+};
+for (const b of todos('#mapa button')) b.onclick = () => elegir(b.dataset.n);
+elegir('admin');
+
+/* Priorizar */
+const nota = h => h.i * h.p / h.f, escribe = n => n.toLocaleString('es', { maximumFractionDigits: 1 });
+const pintarHipotesis = () => {
+  hipotesis.sort((a, b) => nota(b) - nota(a));
+  $('hipotesis').innerHTML = hipotesis.map(h => `<article class="hipo" data-id="${h.id}"><span class="num${nota(h) < 7 ? ' baja' : ''}">${escribe(nota(h))}</span>
+    <div><h3>${h.t}</h3><p>${h.s}</p><p class="suave"><code>${h.id} · ${h.d}</code></p></div>
+    <div>${[['i', 'Impacto'], ['p', 'Probabilidad'], ['f', 'Esfuerzo']].map(([k, t]) => `<label class="escala"><span>${t}</span><input type="range" min="1" max="5" value="${h[k]}" data-k="${k}"><span>${h[k]}</span></label>`).join('')}</div>
+    <div class="botones">${h.e ? `<a class="boton" href="#buscar">${cazadores.find(x => x.id === h.id).e}</a>` : '<button class="si" data-a="buscar">Buscar</button><button data-a="fuera">Descartar</button>'}</div></article>`).join('');
+  $('descartadas').innerHTML = descartadas.map(d => `<li><div><strong>${d.t}</strong><p class="suave">${d.m}</p></div></li>`).join('');
+  $('b-priorizar').textContent = `${hipotesis.length} hipótesis, ${hipotesis.filter(h => h.e).length} elegidas`;
+};
+$('hipotesis').oninput = ev => {
+  const caja = ev.target.closest('.hipo'), h = hipotesis.find(x => x.id === caja.dataset.id);
+  h[ev.target.dataset.k] = +ev.target.value; ev.target.nextElementSibling.textContent = ev.target.value; caja.firstElementChild.textContent = escribe(nota(h));
+};
+$('hipotesis').onchange = ev => {
+  const id = ev.target.closest('.hipo').dataset.id, k = ev.target.dataset.k;
+  pintarHipotesis(); document.querySelector(`[data-id="${id}"] [data-k="${k}"]`).focus();
+};
+$('hipotesis').onclick = ev => {
+  const a = ev.target.dataset.a; if (!a) return;
+  const h = hipotesis.find(x => x.id === ev.target.closest('.hipo').dataset.id);
+  if (a === 'fuera') { hipotesis = hipotesis.filter(x => x !== h); descartadas.unshift({ t: h.t, m: `La descarta ${yo}` }); }
+  else {
+    h.e = 'En busca';
+    cazadores.push({ id: h.id, t: h.t, e: 'Preparando', c: '', pasos: [['hecho', 'El equipo está dentro del alcance', 'alcance.json'], ['', 'Escribir la regla que se incumpliría', 'Pendiente'], ['', 'Petición normal', 'Pendiente'], ['', 'Proponer la prueba y pedir permiso', 'Pendiente']] });
+    pintarCaza(elegido);
+  }
+  pintarHipotesis();
+};
+
+/* Buscar fallos */
+let elegido = 'H-01';
+const pintarCaza = id => {
+  elegido = id;
+  const c = cazadores.find(x => x.id === id), espera = c.id === 'H-01' && c.e === 'Espera permiso';
+  $('cazadores').innerHTML = cazadores.map(x => `<button class="cazador" data-id="${x.id}" aria-pressed="${x.id === id}"><b>${x.t}</b><span class="pill ${x.c}">${x.e}</span></button>`).join('');
+  $('detalle').innerHTML = `<div class="titulo"><h2>${c.t}</h2><span class="suave">${c.id}</span></div>
+    ${espera ? `<div class="pide" style="margin-bottom:22px"><h3>El cazador pide permiso para esta prueba</h3>
+      <pre>1  GET /v2/pedidos/1001   cuenta A, su propio pedido
+2  GET /v2/pedidos/1002   cuenta A, el pedido de la cuenta B
+3  GET /v2/pedidos/1002   sin cuenta</pre>
+      <p style="margin-top:12px">Las dos cuentas son vuestras. Solo lee, no cambia nada. Si la segunda devuelve el pedido de la cuenta B, hay fallo.</p>
+      <dl class="datos"><dt>Cazador</dt><dd>3 peticiones</dd><dt>Validador ciego</dt><dd>Hasta 9: las mismas, repetidas 3 veces, solo si parece un fallo</dd><dt>Total</dt><dd><strong>12 como máximo</strong></dd></dl>
+      <div class="botones"><button class="si" data-a="si"${parada ? ' disabled' : ''}>Aprobar, máximo 12</button><button data-a="no"${parada ? ' disabled' : ''}>No permitir</button></div>
+      <p class="chico" style="margin-top:10px">Basta con uno de los dos. Una petición distinta, o una de más, vuelve a preguntar.</p></div>` : ''}
+    <div>${c.pasos.map(([e, t, p]) => `<div class="paso ${e}"><span>${t}</span><span class="suave chico">${p}</span></div>`).join('')}</div>
+    ${c.fin ? '<div class="botones"><a class="boton si" href="#hallazgo">Ver el hallazgo</a></div>' : ''}`;
+};
+$('cazadores').onclick = ev => { const b = ev.target.closest('button'); if (b) pintarCaza(b.dataset.id); };
+const pintarRegistro = () => { $('registro').innerHTML = registro.map(([h, q, t, c, e]) => `<tr><td class="suave">${h}</td><td><strong>${q}</strong></td><td>${t}</td><td><span class="pill ${c}">${e}</span></td></tr>`).join(''); };
+$('detalle').onclick = ev => {
+  const a = ev.target.dataset.a; if (!a) return;
+  const c = cazadores[0], si = a === 'si';
+  c.e = si ? 'Cazando' : 'Bloqueado'; c.c = si ? '' : 'no';
+  c.pasos[3] = si ? ['hecho', `Pedir con la cuenta A un pedido de la cuenta B. Aprobada por ${yo}`, 'Enviando'] : ['no', `Prueba no permitida por ${yo}`, 'Bloqueado'];
+  registro[0] = ['10:43', yo, si ? 'Aprueba la prueba de H-01, 12 peticiones como máximo' : 'No permite la prueba de H-01', si ? '' : 'no', si ? 'Permitida' : 'Denegada'];
+  pintarCaza('H-01'); pintarRegistro(); pintarHipotesis(); pintarEspera();
+};
+
+/* Lo que os espera: sale en la pestaña, en la lista y en el aviso */
+const pintarEspera = () => {
+  pintarAuditorias();
+  const prueba = cazadores[0].e === 'Espera permiso', visto = cazadores[1].e === 'Validado 3 de 3', n = prueba + visto;
+  $('toca-prueba').hidden = !prueba; $('toca-visto').hidden = !visto; $('b-buscar').hidden = !n;
+  $('b-buscar').textContent = n === 1 ? '1 os espera' : `${n} os esperan`;
+  if ($('espera')) { $('espera').textContent = n ? $('b-buscar').textContent : 'En marcha'; $('espera').parentElement.className = n ? 'ya' : 'hecho'; }
+  $('lema').textContent = n ? `${n + 1} cosas esperan vuestro permiso` : 'Una cosa espera vuestro permiso';
+};
+
+/* Hallazgo, alta, parar y persona */
+for (const [id, t] of [['confirmar', 'Confirmado por '], ['falso', 'Falso positivo, según ']]) $(id).onclick = () => {
+  $('estado').textContent = t + yo; $('estado').className = 'pill' + (id === 'falso' ? ' no' : ''); $('visto').hidden = true;
+  cazadores[1].e = id === 'falso' ? 'Falso positivo' : 'Confirmado'; cazadores[1].c = id === 'falso' ? 'no' : ''; pintarCaza(elegido); pintarHipotesis(); pintarEspera();
+};
+const dudas = todos('.duda');
+for (const d of dudas) d.onchange = () => { $('empezar').disabled = !dudas.every(x => x.checked); };
+$('empezar').onclick = () => { location.hash = '#recon'; };
+$('parar').onclick = () => {
+  parada = true; $('parar').disabled = true; $('parar').textContent = 'Parada'; ver(); pintarCaza(elegido);
+  registro.unshift(['10:44', yo, 'Para la auditoría. No sale nada hacia el objetivo', 'no', 'Parada']); pintarRegistro();
+};
+const pintarYo = () => { const a = yo === 'Adrià'; $('yo').innerHTML = `${a ? cara.adria : cara.alex}${yo}`; $('yo').title = `Ver la maqueta como ${a ? 'Alex' : 'Adrià'}`; };
+$('yo').onclick = () => { yo = yo === 'Adrià' ? 'Alex' : 'Adrià'; pintarYo(); pintarEspera(); };
+$('filtro').oninput = () => pintarEspera();
+addEventListener('keydown', ev => { if (ev.key === '/' && !ev.target.matches('input, textarea, select') && !$('portada').hidden) { ev.preventDefault(); $('filtro').focus(); } });
+$('verlo').onclick = ev => { ev.preventDefault(); $('pendientes').scrollIntoView({ block: 'center' }); };
+/* Navegación */
+const titulares = { auditorias: 1,
+  nueva: ['Nueva auditoría', 'Sin autorización y alcance confirmado no sale ni una petición.'],
+  programas: ['Programas de Bug Bounty', 'Solo consulta las plataformas. No envía nada a los objetivos.'], ajustes: ['Ajustes', 'Modelos, herramientas y personas.'] };
+const ver = () => {
+  const paso = { recon: 1, priorizar: 1, buscar: 1, hallazgo: 1 };
+  let cual = location.hash.slice(1); if (!paso[cual] && !titulares[cual]) cual = 'auditorias';
+  for (const s of todos('main > section')) s.classList.toggle('ver', s.id === 'p-' + cual);
+  const activa = paso[cual] ? 'auditorias' : cual, bloque = cual === 'hallazgo' ? 'buscar' : cual;
+  for (const a of todos('nav a, #bloques a')) { const h = a.hash.slice(1); h === activa || h === bloque ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); }
+  $('bloques').hidden = $('parar').hidden = $('alcance').hidden = !paso[cual]; $('portada').hidden = cual !== 'auditorias'; $('cabecera').hidden = cual === 'auditorias';
+  if (cual === 'auditorias') return;
+  $('ruta').textContent = '~/hermes/' + (paso[cual] ? 'tienda-de-prueba' : cual);
+  const [t, b] = titulares[cual] || ['Tienda de prueba', parada ? 'Parada. No sale nada hacia el objetivo.' : 'De los dos. Autorizada hasta el 31 de enero. Gasto: 18 % del tope. Ritmo: 0 de 5 peticiones por segundo.'];
+  $('titular').textContent = t; $('bajada').textContent = b;
+};
+addEventListener('hashchange', () => { ver(); scrollTo(0, 0); });
+pintarHipotesis(); pintarCaza('H-01'); pintarRegistro(); pintarYo(); pintarEspera(); ver();
+}
+</script>
+</body>
+</html>
